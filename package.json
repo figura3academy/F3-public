@@ -1,0 +1,8 @@
+{
+  "name": "figura3-public",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend de muestra con datos ficticios; no publicar en npm.",
+  "scripts": { "test": "node --test *.test.mjs" },
+  "engines": { "node": ">=20" }
+}

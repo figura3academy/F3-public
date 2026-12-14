@@ -1,0 +1,66 @@
+/* Student portal only. Leave the public landing and purchase flow unchanged. */
+html[data-f3-portal] {
+  --portal-muted: #52625b;
+  --portal-secondary: #596660;
+  --portal-accent: #006f41;
+  --portal-focus: #006f41;
+  --text-3: var(--portal-muted);
+  --text-4: var(--portal-secondary);
+  --green-d: var(--portal-accent);
+  color-scheme: light;
+}
+html[data-f3-portal][data-theme="dark"] {
+  --portal-muted: #aab6b0;
+  --portal-secondary: #9ba8a1;
+  --portal-accent: #34e89e;
+  --portal-focus: #34e89e;
+  color-scheme: dark;
+}
+html[data-f3-portal] :is(button,a,[role="button"],input,select,textarea):focus-visible {
+  outline: 2px solid var(--portal-focus);
+  outline-offset: 2px;
+}
+
+/* Shell and navigation: keep selected labels and icons legible on tinted tabs. */
+html[data-f3-portal="shell"] :is(.nav-item,.nav-item i,.logout,.tab,.tab i,.f3-theme-row,.f3-theme-row-label i,.more-plan,.more-close,.more-tile.danger,.more-tile.danger i,[data-f3-plan-name]) {
+  color: var(--portal-muted);
+}
+html[data-f3-portal="shell"] :is(.nav-item.active,.nav-item.active i,.tab.active,.tab.active i,.more-tile.active,.more-tile.active i) {
+  color: var(--portal-accent);
+}
+html[data-f3-portal="shell"] .avatar, html[data-f3-portal="perfil"] .id-avatar { color: var(--portal-accent); }
+html[data-f3-portal="shell"] button.f3-theme-row { border: 0; background: transparent; width: 100%; font: inherit; font-size: 13px; text-align: left; }
+html[data-f3-portal="shell"] button.f3-theme-row:hover { background: #00000009; }
+html[data-f3-portal="shell"][data-theme="dark"] button.f3-theme-row:hover { background: #ffffff0b; }
+
+html[data-f3-portal="dashboard"] :is(.greeting p,.te-empty,.sl,.sd),
+html[data-f3-portal="videos"] :is(.done-hint,.empty-list),
+html[data-f3-portal="guias"] :is(.lib-title,.breadcrumb),
+html[data-f3-portal="progreso"] :is(.greeting p,.section-title,.prog-pct small),
+html[data-f3-portal="perfil"] :is(.greeting p,.section-title,.id-mail,.info-label,.group-stat-label,.field-sub),
+html[data-f3-portal="flashcards"] :is(.greeting p,.err-sub,.err-empty-btn,.sect-lbl,.tema-num),
+html[data-f3-portal="calculadora"] :is(.hub-sub,.widget-footer,.widget-badge,.ej-header-sub,.ej-tab,.theme-section-label,.theme-chip-num,.formula-filter-label,.pc-lbl,.ej-visible-count,.ej-grupo-count,.ecc-pending,.ecc-tag-sub) {
+  color: var(--portal-muted);
+}
+html[data-f3-portal="examenes"]:not([data-theme="dark"]) :is(.save-status.saved,.dash-meta-item.ok),
+html[data-f3-portal="calculadora"]:not([data-theme="dark"]) :is(.fml-all-btn.active,.ej-grupo-num,.ecc-tag-tema,.fml-chip) {
+  color: var(--portal-accent);
+}
+html[data-f3-portal="podcasts"] :is(.dl-btn,.dl-btn:hover,.dl-btn:focus-visible) {
+  background: #00df82;
+  color: #04130c;
+  text-decoration: none;
+}
+html[data-f3-portal="podcasts"] .dl-btn i { color: inherit; }
+html[data-f3-portal="perfil"] :is(.pill-active,.badge[data-status="verified"]) { color: var(--portal-accent); }
+html[data-f3-portal="perfil"] .badge[data-status="pending"] { color: #805109; background: #fff2d9; }
+html[data-f3-portal="perfil"][data-theme="dark"] .badge[data-status="pending"] { color: #ffcf84; background: #392d1e; }
+
+html[data-f3-portal="dashboard"] :is(.stat .si i,.mod i),
+html[data-f3-portal="progreso"] .wt .wi,
+html[data-f3-portal="perfil"] .info-ic { color: var(--portal-accent); }
+html[data-f3-portal="flashcards"]:not([data-theme="dark"]) .sc-interp { color: var(--portal-muted); }
+html[data-f3-portal="shell"] .f3-tt-thumb .f3-tt-sun { color: #885200; }
+html[data-f3-portal="shell"][data-theme="dark"] .f3-tt-thumb .f3-tt-moon { color: #04130c; }
+html[data-f3-portal="podcasts"] #play-icon,
+html[data-f3-portal="podcasts"] #play-icon :is(rect,polygon) { fill: #04130c; }

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figura 3 | Calculadora financiera web</title>
+  <link rel="stylesheet" href="calc17b.css">
+  <style>
+    html,body {height:auto;min-height:0;overflow-x:hidden}
+    body {background:transparent}
+    .wrap {max-width:100%;padding:14px 12px 18px}
+    .calc-stage {padding:4px 0 20px}
+    .calc {width:min(404px,100%)}
+    .web-note {max-width:580px;margin:0 auto 12px;text-align:center;color:#555f67;font-size:12px;line-height:1.55}
+    .web-note strong {color:#24332d}
+    html[data-theme="dark"] .web-note {color:#bfc8c4}
+    html[data-theme="dark"] .web-note strong {color:#eef1f0}
+    #btnReset {border:1px solid #9ba2a9;background:#e9ecf0;border-radius:7px;color:#232b31;font-family:inherit;font-size:10px;font-weight:600;line-height:1.2;padding:6px 10px;cursor:pointer;letter-spacing:0}
+    #btnReset:focus-visible,.key:focus-visible,.skey:focus-visible{outline:3px solid #00b76a;outline-offset:2px}
+    @media(max-width:440px){.wrap{padding:10px 5px 14px}.calc-stage{padding-bottom:16px}.web-note{padding:0 10px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="calc-stage">
+      <section class="calc" id="calc" aria-label="Calculadora financiera Figura 3">
+        <div class="face">
+          <header class="calc-head">
+            <div class="model">
+              <div class="mn">17bII<em>+</em></div>
+              <div class="mk">Calculadora financiera · versión web</div>
+            </div>
+            <div class="brandmark">
+              <div class="f3"><i class="fd"></i> FIGURA <span>3</span></div>
+              <div class="ed">Simulador interactivo</div>
+            </div>
+          </header>
+          <div class="lcd" role="group" aria-label="Pantalla de la calculadora">
+            <div class="annun">
+              <span id="annShift">SHIFT</span>
+              <span id="annBegin">BEGIN</span>
+              <span id="annPend">PEND</span>
+              <span id="annSto">STO</span>
+              <span id="annRcl">RCL</span>
+              <span id="annStat">STAT</span>
+              <span class="pyr" id="annPyr">12 P/YR</span>
+              <span class="mode" id="annMode">END</span>
+            </div>
+            <div class="main" id="lcdMain" aria-live="polite">0.00</div>
+            <div class="sub" id="lcdSub" aria-live="polite"></div>
+            <div class="lcd-menu" aria-label="Menú de funciones">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="softkeys" id="softkeys" aria-label="Teclas de menú"></div>
+          <div class="keys-top" id="keysTop" aria-label="Teclas financieras"></div>
+          <div class="keys-num" id="keysNum" aria-label="Teclado numérico"></div>
+          <footer class="calc-foot">
+            <span class="pwr"><i></i> FIGURA 3 WEB</span>
+            <button id="btnReset" type="button" title="Borrar toda la memoria">Reiniciar</button>
+          </footer>
+        </div>
+      </section>
+    </div>
+    <p class="web-note"><strong>Calculadora web de práctica · beta.</strong> Diseñada para navegadores modernos; compatibilidad completa pendiente de validación. No equivale a la HP 17bII+ física ni al programa para Windows. La resolución de tasas admite flujos convencionales con un único cambio de signo; las tasas ambiguas, periodos fraccionarios con pagos y casos fuera del dominio se rechazan. Amortización: hasta 600 pagos. Verifica los resultados con una calculadora de referencia.</p>
+  </main>
+  <script src="calc-engine.js"></script>
+  <script src="calc17b-keys.js"></script>
+  <script>
+    function syncCalculatorTheme() {
+      try { document.documentElement.setAttribute('data-theme', localStorage.getItem('f3_theme')==='dark'?'dark':'light'); } catch (_) {}
+    }
+    syncCalculatorTheme();
+    window.addEventListener('storage', function (event) { if (event.key==='f3_theme'||event.key===null) syncCalculatorTheme(); });
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        initCalc();
+      } catch (error) {
+        document.getElementById('lcdMain').textContent = 'Error';
+        document.getElementById('lcdSub').textContent = 'No se pudo iniciar la calculadora';
+        console.error('Figura 3: error de inicialización de la calculadora web', error);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none';">
+  <title>Figura 3 Academy · Demo pública</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="f3-content-layout.css">
+  <link rel="stylesheet" href="f3-study-base.css">
+  <link rel="stylesheet" href="demo.css">
+  <script defer src="theme.js"></script>
+  <script defer src="f3-streak.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body>
+  <header class="site-heading">
+    <a class="brand" href="#inicio" aria-label="Figura 3, inicio">figura<span>3</span></a>
+    <span class="pill">Demo pública</span>
+    <button id="demo-theme" type="button" aria-pressed="false">Modo oscuro</button>
+  </header>
+  <main id="inicio" class="demo-shell">
+    <aside class="demo-navigation" aria-label="Navegación de la demo">
+      <nav>
+        <a href="#resumen">Resumen</a>
+        <a href="#practica">Práctica</a>
+        <a href="#calculadora">Calculadora</a>
+      </nav>
+      <p>Los ejemplos no pertenecen al catálogo privado.</p>
+    </aside>
+    <div class="demo-content">
+      <section id="resumen" aria-labelledby="title">
+        <p class="eyebrow">ENTORNO DE MUESTRA</p>
+        <h1>Tu espacio de estudio</h1>
+        <p class="intro">Prueba la interfaz de Figura 3 con datos ficticios. No se requiere una cuenta y no hay conexión con la plataforma comercial.</p>
+        <div class="metrics">
+          <div class="metric"><span>Ejercicios completados</span><strong id="completed">0</strong></div>
+          <div class="metric"><span>Aciertos</span><strong id="correct">0</strong></div>
+          <div class="metric"><span>Racha de práctica</span><strong id="streak">0 días</strong></div>
+        </div>
+      </section>
+      <section class="demo-panel" id="practica" aria-labelledby="practice-title">
+        <p class="eyebrow">EJEMPLOS INVENTADOS</p>
+        <h2 id="practice-title">Práctica interactiva</h2>
+        <div id="exercise"></div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <button id="next" type="button" hidden>Siguiente ejemplo</button>
+        <noscript>Se necesita JavaScript para probar la práctica.</noscript>
+      </section>
+      <section class="demo-panel" id="calculadora" aria-labelledby="calc-title">
+        <p class="eyebrow">HERRAMIENTA WEB</p>
+        <h2 id="calc-title">Calculadora financiera</h2>
+        <p>Puedes <a href="calculadora-web.html">abrir la calculadora por separado</a>.</p>
+        <iframe title="Calculadora financiera de Figura 3" loading="lazy" src="calculadora-web.html"></iframe>
+      </section>
+    </div>
+  </main>
+  <footer>Figura 3 Academy · Demostración sin contenido comercial.</footer>
+</body>
+</html>

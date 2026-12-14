@@ -1,0 +1,45 @@
+@import url("./f3-layout-tokens.css");
+/* Figura 3 — shared layout for content-oriented student portal views.
+   Scoped to opted-in pages; player, calculator and exam-session layouts stay intact. */
+body.f3-content-page {
+  --f3-content-max: var(--f3-layout-max, 1180px);
+  --f3-content-x: var(--f3-layout-gutter, 28px);
+}
+body.f3-content-page > .main,
+body.f3-content-page > .page,
+body.f3-content-page .hub {
+  width: 100%;
+  max-width: var(--f3-content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--f3-content-x);
+  padding-right: var(--f3-content-x);
+  padding-top: 28px;
+}
+body.f3-content-page :is(.greeting h2, .page-head h1, .hub h1) {
+  font-size: var(--f3-layout-heading, 26px);
+  font-weight: 700;
+  line-height: var(--f3-layout-heading-leading, 1.2);
+  letter-spacing: var(--f3-layout-heading-tracking, -.7px);
+}
+body.f3-content-page :is(.greeting p, .page-head p) {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+body.f3-content-page :is(.main, .hub-in) {
+  row-gap: 22px;
+}
+@media (max-width: 860px) {
+  body.f3-content-page { --f3-content-x: var(--f3-layout-gutter, 20px); }
+  body.f3-content-page > .main,
+  body.f3-content-page > .page,
+  body.f3-content-page .hub { padding-top: 20px; }
+}
+@media (max-width: 600px) {
+  body.f3-content-page { --f3-content-x: var(--f3-layout-gutter, 14px); }
+  body.f3-content-page :is(.greeting h2, .page-head h1, .hub h1) {
+    font-size: var(--f3-layout-heading-mobile, 22px);
+    line-height: var(--f3-layout-heading-leading, 1.2);
+    letter-spacing: -.5px;
+  }
+}

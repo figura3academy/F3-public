@@ -1,0 +1,17 @@
+/* Shared portal layout tokens, preserving the October 2026 values.
+   Only opted-in pages consume these variables. No global typography or color changes. */
+body.f3-content-page,
+body.f3-media-page {
+  --f3-layout-max: 1180px;
+  --f3-layout-gutter: 28px;
+  --f3-layout-heading: 26px;
+  --f3-layout-heading-mobile: 22px;
+  --f3-layout-heading-tracking: -.7px;
+  --f3-layout-heading-leading: 1.2;
+}
+@media (max-width: 860px) {
+  body.f3-content-page, body.f3-media-page { --f3-layout-gutter: 20px; }
+}
+@media (max-width: 600px) {
+  body.f3-content-page, body.f3-media-page { --f3-layout-gutter: 14px; }
+}

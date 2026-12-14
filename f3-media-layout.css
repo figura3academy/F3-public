@@ -1,0 +1,51 @@
+@import url("./f3-layout-tokens.css");
+/* Figura 3 — layout conventions for media and calculator views.
+   Scoped to the outer header; specialized player/PDF/financial layouts stay unchanged. */
+body.f3-media-page {
+  --f3-media-gutter: var(--f3-layout-gutter, 28px);
+}
+body.f3-media-page .top-bar {
+  padding: 20px var(--f3-media-gutter) 16px;
+  min-height: 74px;
+  gap: 14px;
+}
+body.f3-media-page :is(.top-bar .breadcrumb, .tb-left .breadcrumb) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+body.f3-media-page .tb-left h2 {
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -.6px;
+}
+body.f3-media-page :is(.action-btn, .complete-btn) {
+  min-height: 40px;
+}
+body.f3-media-page :is(.top-bar .theme-btn, .action-btn, .complete-btn):focus-visible {
+  outline: 2px solid var(--green, #00df82);
+  outline-offset: 3px;
+}
+body.f3-media-page #hub {
+  max-width: var(--f3-layout-max, 1180px);
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--f3-media-gutter);
+  padding-right: var(--f3-media-gutter);
+}
+body.f3-media-page #hub .hub-title {
+  font-size: var(--f3-layout-heading, 26px);
+  line-height: var(--f3-layout-heading-leading, 1.2);
+  letter-spacing: var(--f3-layout-heading-tracking, -.7px);
+}
+@media(max-width:860px) {
+  body.f3-media-page { --f3-media-gutter: var(--f3-layout-gutter, 20px); }
+}
+@media(max-width:600px) {
+  body.f3-media-page { --f3-media-gutter: var(--f3-layout-gutter, 14px); }
+  body.f3-media-page .top-bar { padding-top: 16px; padding-bottom: 14px; min-height: 64px; }
+  body.f3-media-page .tb-left h2 { font-size: 20px; }
+  body.f3-media-page #hub .hub-title { font-size: var(--f3-layout-heading-mobile, 22px); }
+  body.f3-media-page.f3-guide-page .top-bar { flex-wrap: wrap; }
+  body.f3-media-page.f3-guide-page .tb-actions { flex-wrap: wrap; }
+}
